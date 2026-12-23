@@ -1,4 +1,4 @@
-const CACHE = "ovelta-gps-v2";
+const CACHE = "ovelta-gps-v3";
 const SHELL = [
   "./",
   "./index.html",

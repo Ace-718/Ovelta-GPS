@@ -111,47 +111,12 @@ h1, h2, .brand-name {
   min-height: 100dvh;
 }
 
-/* ---------- Lock screen ---------- */
-.lock-screen {
-  display: grid;
-  place-items: center;
-  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
-}
-
-.lock-atmosphere {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 45% at 50% 8%, rgba(111, 232, 184, 0.16), transparent 70%),
-    radial-gradient(55% 40% at 85% 90%, rgba(255, 192, 110, 0.08), transparent 70%);
-}
-
-.lock-card {
-  position: relative;
-  width: min(100%, 27rem);
-  padding: 1.7rem 1.4rem 1.5rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 2rem;
-  background: linear-gradient(160deg, rgba(12, 36, 28, 0.94), rgba(4, 16, 12, 0.96));
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.lock-top { text-align: center; margin-bottom: 1.4rem; }
-.lock-top h1 { font-size: 2.1rem; line-height: 1.1; margin-top: 0.35rem; }
-.lock-top h1 span { color: var(--mint); }
-.lock-top .lede { color: var(--muted); font-size: 0.95rem; margin: 0.6rem auto 0; max-width: 22rem; }
-
+/* ---------- Brand photo ---------- */
 .avatar-wrap {
   position: relative;
   display: inline-block;
-  margin-bottom: 0.9rem;
 }
-.lock-top .avatar-wrap {
-  display: block;
-  width: fit-content;
-  margin: 0 auto 0.9rem;
-}
+
 .avatar {
   display: block;
   width: 6.5rem;
@@ -162,37 +127,11 @@ h1, h2, .brand-name {
   box-shadow: 0 0 0 9px rgba(111, 232, 184, 0.07), 0 18px 34px rgba(0, 0, 0, 0.45);
   background: #0b1f18;
 }
-.avatar-edit {
-  position: absolute;
-  right: -0.45rem;
-  bottom: -0.45rem;
-  width: 2.25rem;
-  height: 2.25rem;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  border: 2px solid var(--ink);
-  background: var(--mint);
-  color: #042219;
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-}
-.avatar-edit svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
-.avatar-edit:active { transform: scale(0.94); }
 
-.lock-form { display: grid; gap: 0.65rem; }
-.lock-form label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--mint-soft);
-}
-.password-field { position: relative; }
-input[type="text"], input[type="tel"], input[type="password"] {
+input[type="text"], input[type="tel"] {
   width: 100%;
   min-height: 3.25rem;
-  padding: 0.8rem 3rem 0.8rem 1rem;
+  padding: 0.8rem 1rem;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--line-strong);
   background: rgba(2, 10, 8, 0.85);
@@ -206,29 +145,6 @@ input:focus {
   border-color: var(--mint);
   box-shadow: 0 0 0 4px rgba(111, 232, 184, 0.16);
 }
-input[aria-invalid="true"] {
-  border-color: var(--danger);
-  animation: shake 0.3s;
-}
-.eye-btn {
-  position: absolute;
-  right: 0.35rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 2.6rem;
-  height: 2.6rem;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 0.8rem;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-}
-.eye-btn svg { width: 1.35rem; height: 1.35rem; fill: currentColor; }
-.eye-btn:hover { color: var(--cream); }
-.form-error { color: var(--danger); font-size: 0.88rem; font-weight: 700; }
-.lock-note { margin-top: 1rem; text-align: center; color: var(--muted); font-size: 0.82rem; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -254,7 +170,6 @@ input[aria-invalid="true"] {
   box-shadow: 0 10px 26px rgba(46, 201, 142, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 .btn-primary:hover { background: linear-gradient(135deg, #a2f7d6, #55e0a9); }
-.btn-tall { min-height: 3.55rem; font-size: 1.12rem; width: 100%; }
 .btn-ghost {
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid var(--line);
@@ -262,11 +177,6 @@ input[aria-invalid="true"] {
 }
 .btn-ghost:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.07); }
 .btn-ghost svg { color: var(--mint); }
-.btn-danger {
-  background: rgba(255, 156, 156, 0.08);
-  border: 1px solid rgba(255, 156, 156, 0.35);
-  color: var(--danger);
-}
 .btn-full { width: 100%; }
 .btn[disabled], .btn.disabled, .btn[aria-disabled="true"] {
   opacity: 0.45;

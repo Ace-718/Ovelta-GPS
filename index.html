@@ -22,39 +22,7 @@
   <script defer src="./app.js"></script>
 </head>
 <body>
-  <div id="lock-screen" class="screen lock-screen">
-    <div class="lock-atmosphere" aria-hidden="true"></div>
-    <section class="lock-card" aria-label="Device activation">
-      <div class="lock-top">
-        <div class="avatar-wrap">
-          <img id="lock-icon" class="avatar" alt="App icon" src="./assets/icons/icon-512.png" />
-          <button id="lock-change-icon" class="avatar-edit" type="button" aria-label="Choose a photo from your phone">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.2-2h7.6L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Zm8 10.5A4.5 4.5 0 1 0 12 8.5a4.5 4.5 0 0 0 0 9Zm0-2.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Z"/></svg>
-          </button>
-          <input id="lock-icon-input" type="file" accept="image/*" hidden />
-        </div>
-        <p class="eyebrow">Device activation</p>
-        <h1>Ovelta <span>GPS</span></h1>
-        <p id="lock-lede" class="lede">Enter the VIP password once on this phone. Then it stays unlocked for Mom.</p>
-      </div>
-
-      <form id="unlock-form" class="lock-form" novalidate>
-        <label for="vip-password">VIP password</label>
-        <div class="password-field">
-          <input id="vip-password" type="password" autocomplete="current-password" autocorrect="off" spellcheck="false" placeholder="Enter VIP password" />
-          <button id="toggle-password" type="button" class="eye-btn" aria-label="Show password">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-5.2 0-9.1 4.2-10 7 .9 2.8 4.8 7 10 7s9.1-4.2 10-7c-.9-2.8-4.8-7-10-7Zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9Zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg>
-          </button>
-        </div>
-        <p id="unlock-error" class="form-error" role="alert" hidden></p>
-        <button id="unlock-btn" class="btn btn-primary btn-tall" type="submit">Unlock this device</button>
-      </form>
-
-      <p class="lock-note">Tip: tap the photo above to set Mom's picture as the app icon.</p>
-    </section>
-  </div>
-
-  <div id="app" class="screen app" hidden>
+  <div id="app" class="screen app">
     <header class="topbar">
       <div class="brand">
         <button id="header-icon-btn" class="avatar-wrap small" type="button" aria-label="Change app photo">
@@ -76,6 +44,7 @@
       </div>
     </header>
 
+    <input id="photo-input" type="file" accept="image/*" hidden />
     <main class="content">
       <section class="card spot-card" aria-labelledby="spot-heading">
         <div class="card-head">
@@ -142,7 +111,7 @@
     <form id="settings-form" method="dialog" novalidate>
       <div class="sheet-head">
         <div>
-          <p class="eyebrow">Unlocked device</p>
+          <p class="eyebrow">Ovelta GPS</p>
           <h2 id="settings-title">Settings</h2>
         </div>
         <button id="close-settings" class="icon-btn" type="button" aria-label="Close settings">
@@ -181,7 +150,6 @@
 
       <div class="sheet-actions">
         <button id="save-settings" class="btn btn-primary" type="submit">Save settings</button>
-        <button id="relock-btn" class="btn btn-danger" type="button">Re-lock this device</button>
       </div>
     </form>
   </dialog>

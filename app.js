@@ -1,10 +1,8 @@
 (() => {
   "use strict";
 
-  const UNLOCK_KEY = "vip_device_unlocked_ace";
   const SETTINGS_KEY = "mom_gps_settings";
   const ICON_KEY = "custom_app_icon_data_url_v3";
-  const VIP_PASSWORD = "ace";
 
   // Preserved from the original app, with the same default numbers and order.
   const DEFAULT_CONTACTS = [
@@ -26,16 +24,8 @@
   const $ = (sel) => document.querySelector(sel);
 
   const el = {
-    lockScreen: $("#lock-screen"),
     app: $("#app"),
-    lockIcon: $("#lock-icon"),
-    lockChangeIcon: $("#lock-change-icon"),
-    lockIconInput: $("#lock-icon-input"),
-    unlockForm: $("#unlock-form"),
-    password: $("#vip-password"),
-    togglePassword: $("#toggle-password"),
-    unlockError: $("#unlock-error"),
-    unlockBtn: $("#unlock-btn"),
+    photoInput: $("#photo-input"),
     headerIcon: $("#header-icon"),
     headerIconBtn: $("#header-icon-btn"),
     gpsPill: $("#gps-pill"),
@@ -43,7 +33,6 @@
     battery: $("#battery"),
     batteryText: $("#battery-text"),
     openSettings: $("#open-settings"),
-    lockLede: $("#lock-lede"),
     helpTitle: $("#help-title"),
     spotAddress: $("#spot-address"),
     spotDetail: $("#spot-detail"),
@@ -69,7 +58,6 @@
     addContact: $("#add-contact"),
     closeSettings: $("#close-settings"),
     saveSettings: $("#save-settings"),
-    relockBtn: $("#relock-btn"),
     toast: $("#toast"),
   };
 
@@ -118,19 +106,8 @@
 
   function applyTextSize() {
     document.documentElement.dataset.textSize = settings.textSize;
-    if (el.lockLede) {
-      el.lockLede.textContent = `Enter the VIP password once on this phone. Then it stays unlocked for ${settings.motherName || "Mom"}.`;
-    }
     if (el.helpTitle) {
       el.helpTitle.textContent = `If ${settings.motherName || "Mom"}'s location looks wrong`;
-    }
-  }
-
-  function isUnlocked() {
-    try {
-      return localStorage.getItem(UNLOCK_KEY) === "true";
-    } catch {
-      return false;
     }
   }
 
@@ -176,14 +153,6 @@
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
         osc.start(now);
         osc.stop(now + 0.35);
-      } else if (kind === "unlock") {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(440, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.15);
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-        osc.start(now);
-        osc.stop(now + 0.26);
       } else {
         osc.type = "sine";
         osc.frequency.setValueAtTime(440, now);
@@ -242,7 +211,6 @@
   }
 
   function applyIcon(src) {
-    el.lockIcon.src = src;
     el.headerIcon.src = src;
   }
 
@@ -290,8 +258,8 @@
   }
 
   function pickPhoto() {
-    el.lockIconInput.value = "";
-    el.lockIconInput.click();
+    el.photoInput.value = "";
+    el.photoInput.click();
   }
 
   function onIconPicked(event) {
@@ -300,55 +268,11 @@
     if (file) processIconFile(file);
   }
 
-  // ---------- Lock / unlock ----------
-  function showLock() {
-    el.lockScreen.hidden = false;
-    el.app.hidden = true;
-    el.password.value = "";
-    el.password.focus();
-  }
-
-  function showApp() {
-    el.lockScreen.hidden = true;
-    el.app.hidden = false;
+  // ---------- Start ----------
+  function startApp() {
     renderContacts();
     startLocation();
     initMap();
-  }
-
-  function setUnlockError(message) {
-    el.unlockError.textContent = message;
-    el.unlockError.hidden = !message;
-    el.password.setAttribute("aria-invalid", message ? "true" : "false");
-  }
-
-  function handleUnlock(event) {
-    event.preventDefault();
-    const value = el.password.value.trim().toLowerCase();
-    if (value !== VIP_PASSWORD) {
-      sound("tap");
-      haptic(180);
-      setUnlockError("Wrong password. Please try again.");
-      el.password.select();
-      return;
-    }
-    setUnlockError("");
-    sound("unlock");
-    haptic([35, 35, 70]);
-    try {
-      localStorage.setItem(UNLOCK_KEY, "true");
-    } catch {}
-    setTimeout(showApp, 120);
-  }
-
-  function relock() {
-    if (!window.confirm("Re-lock this device? You will need the VIP password to open it again.")) return;
-    try {
-      localStorage.removeItem(UNLOCK_KEY);
-    } catch {}
-    closeSettings();
-    stopLocation();
-    showLock();
   }
 
   // ---------- Location ----------
@@ -834,18 +758,7 @@
 
   // ---------- Wiring ----------
   function wireEvents() {
-    el.unlockForm.addEventListener("submit", handleUnlock);
-    el.togglePassword.addEventListener("click", () => {
-      const show = el.password.type === "password";
-      el.password.type = show ? "text" : "password";
-      el.togglePassword.setAttribute("aria-label", show ? "Hide password" : "Show password");
-      el.password.focus();
-    });
-    el.password.addEventListener("input", () => setUnlockError(""));
-
-    el.lockIconInput.addEventListener("change", onIconPicked);
-    el.lockIcon.addEventListener("click", pickPhoto);
-    el.lockChangeIcon.addEventListener("click", pickPhoto);
+    el.photoInput.addEventListener("change", onIconPicked);
     el.headerIconBtn.addEventListener("click", pickPhoto);
     el.footerPhoto.addEventListener("click", pickPhoto);
 
@@ -853,7 +766,6 @@
     el.footerSettings.addEventListener("click", openSettings);
     el.closeSettings.addEventListener("click", closeSettings);
     el.settingsForm.addEventListener("submit", handleSaveSettings);
-    el.relockBtn.addEventListener("click", relock);
     el.addContact.addEventListener("click", () => {
       settings.contacts.push({ id: makeId(), name: "", phone: "" });
       renderSettingsContacts();
@@ -894,13 +806,8 @@
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && !el.app.hidden) requestPosition();
+      if (!document.hidden) requestPosition();
     });
-  }
-
-  function onIconPicked(event) {
-    const file = event.target.files && event.target.files[0];
-    if (file) processIconFile(file);
   }
 
   function boot() {
@@ -912,11 +819,7 @@
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
-    if (isUnlocked()) {
-      showApp();
-    } else {
-      showLock();
-    }
+    startApp();
   }
 
   document.addEventListener("DOMContentLoaded", boot);
